@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Varve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23E4E8E3'/%3E%3Cpath d='M0 12 Q4 9 8 10 T16 6 V16 H0Z' fill='%23B7802A'/%3E%3Cpath d='M0 14 Q5 12 9 13 T16 10 V16 H0Z' fill='%233A5FC4'/%3E%3C/svg%3E">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="home" hidden>
+    <header class="home-head">
+      <h1 class="wordmark">Varve</h1>
+      <p class="tagline">Timelines built together, from a dozen moments to a few hundred thousand.</p>
+    </header>
+    <main>
+      <section class="home-list" id="home-list" aria-label="Timelines"></section>
+      <form id="new-timeline" class="new-timeline">
+        <h2>Start a timeline</h2>
+        <label class="field"><span class="label">Title</span><input name="title" required maxlength="120" placeholder="Best Picture winners" autocomplete="off"></label>
+        <label class="field"><span class="label">What belongs on it</span><textarea name="description" rows="2" maxlength="1000" placeholder="One line so contributors know what to add."></textarea></label>
+        <p class="form-msg" role="status"></p>
+        <button class="primary" type="submit">Create timeline</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="tl" hidden>
+    <header class="bar">
+      <a class="mark" href="#/" title="All timelines">Varve</a>
+      <div class="title-block">
+        <h1 id="tl-title" title="Edit title and description"></h1>
+        <p><span id="tl-count"></span> <span id="tl-desc"></span></p>
+      </div>
+      <div class="search" role="combobox" aria-haspopup="listbox">
+        <input id="search" type="search" placeholder="Find an entry" autocomplete="off" aria-label="Find an entry">
+        <ul id="results" role="listbox" hidden></ul>
+      </div>
+      <div id="people" class="people"></div>
+      <button id="btn-add" class="primary" title="Add entry (N)">Add entry</button>
+    </header>
+    <nav class="legend" aria-label="Categories and view options">
+      <div id="legend-cats" class="legend-cats"></div>
+      <div class="legend-tools">
+        <button id="btn-fit" class="quiet" title="Fit all entries (F)">Fit all</button>
+        <button id="btn-scale" class="quiet" aria-pressed="false" title="How the density layers are scaled">Linear density</button>
+        <button id="btn-layout" class="quiet" aria-pressed="false" title="Where names sit around the axis (V)">Names above</button>
+        <button id="btn-activity" class="quiet">Recent changes</button>
+        <button id="btn-import" class="quiet">Import</button>
+      </div>
+    </nav>
+    <div class="stage">
+      <canvas id="cv" aria-label="Timeline. Scroll to zoom, drag to pan, double-click to add an entry." role="img"></canvas>
+      <p id="conn" class="conn" hidden>Reconnecting to live updates</p>
+      <aside id="panel" class="panel" hidden aria-live="polite"></aside>
+      <div id="toasts" class="toasts" aria-live="polite"></div>
+    </div>
+    <canvas id="mini" class="mini" aria-label="Overview of the whole timeline. Drag to move."></canvas>
+  </div>
+
+  <dialog id="who">
+    <form id="who-form" method="dialog">
+      <h2>What should others see you as?</h2>
+      <p>Your name appears next to the entries you add and on the people list while you are here.</p>
+      <input id="who-name" maxlength="40" placeholder="Your name" autocomplete="nickname">
+      <button class="primary" type="submit">Join</button>
+    </form>
+  </dialog>
+</body>
+</html>
